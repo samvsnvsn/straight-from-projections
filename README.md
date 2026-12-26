@@ -17,7 +17,7 @@ Far from the rotation axis, ink models read PHerc. 139 much better on the team's
 
 **What to do with it.**
 
-- Read ink on the new volume where there is one. It was at least as good with every model on both scrolls. On PHerc. 139 it pays to read again what lies more than about 1,400 voxels (13 mm) from the rotation axis. Ten of the 13 scrolls of the 2027 ink prize have one. Sheets that were traced on the old volume can be carried over with [vctomo-align](https://github.com/AndreasHad04/vctomo-align).
+- Read ink on the new volume where there is one (ten of the 13 scrolls of the 2027 ink prize). It was at least as good with every model on both scrolls. On PHerc. 139 it pays to read again what lies more than about 1,400 voxels (13 mm) from the rotation axis. Sheets that were traced on the old volume can be carried over with [vctomo-align](https://github.com/AndreasHad04/vctomo-align).
 - Do not average old and new there: the new volume alone is better (+0.098 against +0.074 for reader-v3, +0.111 against +0.067 for argus-v3).
 - PHerc. 800, 826 and 1545 have no new volume yet. Before one is made it is worth merging a fix: on scans made of two half-scans `vc_tomography` drew bright bands across the slice wherever dense rays meet the seam. [Pull request 3157](https://github.com/ScrollPrize/villa/pull/3157) removes them; on PHerc. 1545 they show at five of the six heights we tried, and 12 to 21 % of the voxels change.
 - Our own rebuild is no longer the best choice where a new volume exists. It is a short independent implementation (one file, PyTorch) to check other reconstructions against.
