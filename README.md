@@ -13,10 +13,11 @@ Far from the rotation axis, ink models read PHerc. 139 much better on the team's
 - **The new volume wins on 14, 15 and 17 of the 17 far places.** The gain is +0.098, +0.111 and +0.083 (95 % intervals: +0.057 to +0.140, +0.066 to +0.158, +0.057 to +0.113).
 - **Near the axis (under 1,000 voxels, 9 places) little changes:** +0.028, +0.016 and +0.027, each within chance on its own.
 - **The photographs hold the ink; the old volume lost part of it.** Our rebuild shares no code with the new volume, only the photographs, and it gains on the same places (the two gains go together place by place: r = 0.84 for reader-v3 and for argus-v3, 0.44 for ink_9um).
+- **Not every old volume is that bad.** On PHerc. 1447 two windings have published ink labels ([YoussefMoNader](https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces)), four squares, three of them 1,500 to 2,100 voxels from the axis. There the new volume gains little: average precision 0.69 to 0.70 with argus-v3, 0.67 to 0.70 with nestorvfx D, 0.65 to 0.70 with Reader V5 (all pixels together).
 
 **What to do with it.**
 
-- If your sheet lies more than about 1,400 voxels (13 mm) from the rotation axis of a 9 µm scan, read it on the new volume. Ten of the 13 scrolls of the 2027 ink prize have one. Sheets that were traced on the old volume can be carried over with [vctomo-align](https://github.com/AndreasHad04/vctomo-align).
+- Read ink on the new volume where there is one. It was at least as good with every model on both scrolls. On PHerc. 139 it pays to read again what lies more than about 1,400 voxels (13 mm) from the rotation axis. Ten of the 13 scrolls of the 2027 ink prize have one. Sheets that were traced on the old volume can be carried over with [vctomo-align](https://github.com/AndreasHad04/vctomo-align).
 - Do not average old and new there: the new volume alone is better (+0.098 against +0.074 for reader-v3, +0.111 against +0.067 for argus-v3).
 - PHerc. 800, 826 and 1545 have no new volume yet. Before one is made it is worth merging a fix: on scans made of two half-scans `vc_tomography` drew bright bands across the slice wherever dense rays meet the seam. [Pull request 3157](https://github.com/ScrollPrize/villa/pull/3157) removes them; on PHerc. 1545 they show at five of the six heights we tried, and 12 to 21 % of the voxels change.
 - Our own rebuild is no longer the best choice where a new volume exists. It is a short independent implementation (one file, PyTorch) to check other reconstructions against.
@@ -27,7 +28,7 @@ Far from the rotation axis, ink models read PHerc. 139 much better on the team's
 
 **What we do not know.**
 
-- One scroll. For PHerc. 841 there is no new volume; only two far places had a reference there, and our rebuild gains on both with two of three models.
+- Which other scrolls are like PHerc. 139 and which like PHerc. 1447. For PHerc. 841 there is no new volume; only two far places had a reference there, and our rebuild gains on both with two of three models.
 - What exactly was wrong with the old volume. The list of explanations we tested and ruled out is below.
 - The reference is itself the output of a model (on the 2.4 µm scan of the same sheet), not a human transcription.
 
