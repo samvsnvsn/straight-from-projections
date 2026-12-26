@@ -1,0 +1,8 @@
+numpy
+scipy
+torch
+urllib3
+h5py
+numcodecs
+tifffile
+pillow

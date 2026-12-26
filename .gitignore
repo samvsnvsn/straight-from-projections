@@ -1,0 +1,5 @@
+__pycache__/
+work/
+*.npz
+REVIEW.md
+STATE.md
